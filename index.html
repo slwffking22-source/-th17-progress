@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<title>TH17 Progress HQ</title>
+<style>
+:root{--bg:#0b1220;--panel:#151f31;--panel2:#1d2a40;--line:#2a3a53;--text:#edf3fb;--muted:#9eacc0;--gold:#f4c451;--green:#54d69a;--red:#f08080}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#111c30,#090f1b 55%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:22px 16px 16px;background:radial-gradient(ellipse at top right,#35445f 0,transparent 55%)}.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:1.6px}.brand{font-size:25px;font-weight:900;margin:5px 0}.sub{color:var(--muted);font-size:13px}
+main{max-width:850px;margin:auto;padding:0 13px 40px}.hero{background:linear-gradient(135deg,#253653,#172338);border:1px solid #3b4e6b;border-radius:19px;padding:17px;margin:8px 0 14px}.heroTop{display:flex;justify-content:space-between;align-items:flex-start}.percent{font-size:36px;font-weight:900;color:var(--gold)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:13px}.stat{background:#111c2d;border:1px solid var(--line);border-radius:12px;padding:10px}.stat b{display:block;font-size:19px}.stat span{font-size:11px;color:var(--muted)}.bar{height:9px;background:#39465b;border-radius:99px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#d8a932,#ffe08a);width:0}
+nav{display:flex;gap:7px;overflow:auto;padding:4px 0 12px;position:sticky;top:0;background:#0b1220;z-index:3}nav button{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:9px 12px;border-radius:999px;font-weight:700}nav button.active{background:var(--gold);color:#1b2432;border-color:var(--gold)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}.card h2{font-size:17px;margin:0 0 10px}.muted{color:var(--muted)}.row{display:flex;gap:9px;align-items:center;justify-content:space-between}.small{font-size:12px;color:var(--muted)}input,select,textarea{width:100%;background:#0c1524;border:1px solid #35445c;border-radius:10px;color:var(--text);padding:10px;font:inherit}textarea{min-height:135px;resize:vertical}.btn{border:0;border-radius:10px;background:var(--gold);color:#172033;padding:11px 14px;font-weight:800}.btn.secondary{background:#26364e;color:var(--text);border:1px solid #3a4b65}.btn.danger{background:#482b35;color:#ffd8dc;border:1px solid #75404c}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.item{background:#101a2a;border:1px solid #2b3a51;border-radius:12px;padding:11px;margin:7px 0}.item .name{font-weight:750}.item small{color:var(--muted)}.itemControls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}.pill{font-size:10px;color:var(--gold);border:1px solid #68572b;border-radius:99px;padding:3px 7px}.hidden{display:none!important}.search{margin:8px 0}.empty{padding:25px;text-align:center;color:var(--muted)}.collectionNum{font-size:30px;font-weight:900;color:var(--gold)}.foot{font-size:11px;color:var(--muted);line-height:1.5;padding:12px}
+@media(min-width:650px){.itemList{display:grid;grid-template-columns:1fr 1fr;gap:8px}.item{margin:0}.itemControls{grid-template-columns:1fr 1fr}}
+</style>
+
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#111827">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+<header><div class="eyebrow">CLASH OF CLANS • PERSONAL TRACKER</div><div class="brand">TH17 Progress HQ ⚔️</div><div class="sub">Your village, every item, every level — updated day by day.</div></header>
+<main>
+<section class="hero">
+ <div class="heroTop"><div><div class="small">OVERALL UPGRADE COMPLETION</div><div class="percent" id="pct">0%</div></div><div style="text-align:right"><div class="small">TOWN HALL</div><b style="font-size:24px">17</b></div></div>
+ <div class="bar"><i id="bar"></i></div>
+ <div class="stats"><div class="stat"><b id="doneCount">0</b><span>Maxed items</span></div><div class="stat"><b id="remaining">0</b><span>Still upgrading</span></div><div class="stat"><b id="total">0</b><span>Tracked entries</span></div></div>
+</section>
+<nav id="tabs">
+ <button class="active" data-tab="dashboard">Dashboard</button><button data-tab="village">Home Village</button><button data-tab="lab">Laboratory</button><button data-tab="heroes">Heroes & Pets</button><button data-tab="builder">Builder Base</button><button data-tab="collection">Collections</button><button data-tab="history">History</button><button data-tab="setup">Import / Backup</button>
+</nav>
+<section id="dashboard" class="page">
+ <div class="card"><h2>Daily progress</h2><div class="grid"><div><div class="small">LEVELS MAXED TODAY</div><div class="collectionNum" id="todayDone">0</div></div><div><div class="small">LAST UPDATE</div><b id="lastUpdate">Not updated yet</b></div></div></div>
+ <div class="card"><h2>Quick overview</h2><div id="categorySummary" class="small">Import your village JSON to build your personal checklist.</div></div>
+ <div class="card"><h2>Quick update</h2><div class="small">Search an item in its category and change its current level. Every duplicate copy is listed separately.</div><button class="btn" style="margin-top:10px" onclick="showTab('setup')">Import my village JSON</button></div>
+</section>
+<section id="village" class="page hidden"><div class="card"><h2>Home Village</h2><input class="search" placeholder="Search buildings, defenses, walls..." oninput="renderItems('village',this.value)"><div id="villageList" class="itemList"></div></div></section>
+<section id="lab" class="page hidden"><div class="card"><h2>Laboratory</h2><input class="search" placeholder="Search troops, spells, siege machines..." oninput="renderItems('lab',this.value)"><div id="labList" class="itemList"></div></div></section>
+<section id="heroes" class="page hidden"><div class="card"><h2>Heroes, pets & equipment</h2><input class="search" placeholder="Search heroes, pets, equipment..." oninput="renderItems('heroes',this.value)"><div id="heroesList" class="itemList"></div></div></section>
+<section id="builder" class="page hidden"><div class="card"><h2>Builder Base</h2><input class="search" placeholder="Search Builder Base items..." oninput="renderItems('builder',this.value)"><div id="builderList" class="itemList"></div></div></section>
+<section id="collection" class="page hidden">
+ <div class="grid"><div class="card"><div class="small">SCENERIES OWNED</div><div class="collectionNum" id="sceneryCount">0</div><div class="small">Unique scenery IDs</div></div><div class="card"><div class="small">DECORATIONS OWNED</div><div class="collectionNum" id="decoCount">0</div><div class="small">Total quantity including duplicates</div></div></div>
+ <div class="card"><h2>Collection inventory</h2><div id="collectionDetails" class="small">Import your JSON to count sceneries and decorations.</div></div>
+</section>
+<section id="history" class="page hidden"><div class="card"><h2>Upgrade history</h2><div id="historyList" class="small">No changes recorded yet.</div></div></section>
+<section id="setup" class="page hidden">
+ <div class="card"><h2>Import your village JSON</h2><p class="small">Paste the full Clash of Clans data export here. The app will create one row per individual copy, using the current levels in your export.</p><textarea id="jsonInput" placeholder='Paste your {"tag":"...","buildings":[...]} export here'></textarea><button class="btn" style="width:100%;margin-top:9px" onclick="importJSON()">Import village data</button><p id="importMsg" class="small"></p></div>
+ <div class="card"><h2>Backup & restore</h2><p class="small">Your updates are saved on this device. Export a backup regularly so you can restore it if you clear browser data or change phones.</p><div class="grid"><button class="btn secondary" onclick="exportBackup()">Export backup</button><label class="btn secondary" style="text-align:center">Restore backup<input type="file" accept="application/json" style="display:none" onchange="restoreBackup(event)"></label></div><button class="btn danger" style="width:100%;margin-top:10px" onclick="clearData()">Clear tracker data</button></div>
+</section>
+<div class="foot">Unofficial fan-made tracker. Game level caps can change after updates; confirm maximum levels in-game. Your tracker data stays in this browser unless you export a backup.</div>
+</main>
+<script>
+const KEY='th17-progress-hq-v1';
+let db={tag:'',items:[],sceneries:[],decos:[],history:[]};
+const maps={
+1000000:'Army Camp',1000001:'Town Hall',1000002:'Elixir Collector',1000003:'Elixir Storage',1000004:'Gold Mine',1000005:'Gold Storage',1000006:'Barracks',1000007:'Laboratory',1000008:'Cannon',1000009:'Archer Tower',1000010:'Wall',1000011:'Wizard Tower',1000012:'Air Defense',1000013:'Mortar',1000014:'Clan Castle',1000015:'Builder Hut',1000019:'Hidden Tesla',1000020:'Spell Factory',1000021:'X-Bow',1000023:'Dark Elixir Drill',1000024:'Dark Elixir Storage',1000026:'Dark Barracks',1000027:'Inferno Tower',1000028:'Air Sweeper',1000029:'Dark Spell Factory',1000032:'Bomb Tower',1000059:'Workshop',1000067:'Scattershot',1000068:'Pet House',1000070:'Blacksmith',1000071:'Hero Hall',1000072:'Spell Tower',1000077:'Monolith',1000093:'Helper Hut',
+12000000:'Bomb',12000001:'Spring Trap',12000002:'Air Bomb',12000005:'Giant Bomb',12000006:'Seeking Air Mine',12000008:'Skeleton Trap',12000010:'Push Trap',12000011:'Mine',12000013:'Mega Mine',12000014:'Crusher Trap',
+4000000:'Barbarian',4000001:'Archer',4000002:'Giant',4000003:'Goblin',4000004:'Wall Breaker',4000005:'Balloon',4000006:'Wizard',4000007:'Healer',4000008:'Dragon',4000009:'P.E.K.K.A',4000010:'Baby Dragon',4000011:'Hog Rider',4000012:'Valkyrie',4000013:'Golem',4000015:'Witch',4000017:'Lava Hound',4000022:'Bowler',4000023:'Minion',4000024:'Miner',4000053:'Yeti',4000058:'Ice Golem',4000059:'Electro Dragon',4000065:'Dragon Rider',4000082:'Head Hunter',4000095:'Electro Titan',4000097:'Apprentice Warden',4000110:'Root Rider',4000123:'Druid',
+26000000:'Lightning Spell',26000001:'Healing Spell',26000002:'Rage Spell',26000003:'Jump Spell',26000005:'Freeze Spell',26000009:'Poison Spell',26000010:'Earthquake Spell',26000011:'Haste Spell',26000016:'Clone Spell',26000017:'Skeleton Spell',26000028:'Bat Spell',26000035:'Invisibility Spell',26000053:'Recall Spell',26000070:'Overgrowth Spell',26000098:'Revive Spell',26000109:'Totem Spell',26000120:'Ice Block Spell',26000123:'Angry Spell',
+28000000:'Barbarian King',28000001:'Archer Queen',28000002:'Grand Warden',28000003:'Battle Machine',28000004:'Royal Champion',28000005:'Battle Copter',28000006:'Minion Prince',28000007:'Dragon Duke',
+73000000:'L.A.S.S.I',73000001:'Mighty Yak',73000002:'Electro Owl',73000003:'Unicorn',73000004:'Frosty',73000007:'Diggy',73000008:'Poison Lizard',73000009:'Phoenix',73000010:'Spirit Fox',73000011:'Angry Jelly',73000016:'Pet',
+4000051:'Wall Wrecker',4000052:'Battle Blimp',4000062:'Stone Slammer',4000075:'Siege Barracks',4000087:'Log Launcher',4000091:'Flame Flinger',4000092:'Battle Drill',4000135:'Troop Launcher',4000188:'Siege Machine',
+1000033:'Builder Base Wall',1000034:'Builder Hall',1000035:'Double Cannon',1000036:'Archer Tower (Builder)',1000037:'Firecrackers',1000038:'Hidden Tesla (Builder)',1000039:'Crusher',1000040:'Cannon Cart Building',1000041:'Multi Mortar',1000042:'Guard Post',1000043:'Star Laboratory',1000044:'Clock Tower',1000045:'Gem Mine',1000046:'Battle Machine Altar',1000047:'Roaster',1000048:'Giant Cannon',1000049:'Mega Tesla',1000050:'Air Bombs (Builder)',1000051:'Lava Launcher',1000052:'Reinforcement Camp',1000053:'Builder Barracks',1000054:'Elixir Storage (Builder)',1000055:'Gold Storage (Builder)',1000056:'Elixir Collector (Builder)',1000057:'Gold Mine (Builder)',1000058:'Builder Hall building',1000063:'Builder Base building',1000065:'Builder Base defense',1000078:'Builder Base building',1000080:'Builder Base building',1000081:'Builder Base building',1000082:'Builder Base building',
+4000031:'Raged Barbarian',4000032:'Sneaky Archer',4000033:'Boxer Giant',4000034:'Beta Minion',4000035:'Bomber',4000036:'Baby Dragon (Builder)',4000037:'Cannon Cart',4000038:'Night Witch',4000041:'Drop Ship',4000042:'Super P.E.K.K.A',4000070:'Hog Glider',4000106:'Electrofire Wizard'
+};
+function maxFor(group,id,level){const caps={
+'1000001':18,'1000002':17,'1000003':18,'1000004':17,'1000005':18,'1000006':16,'1000007':15,'1000008':21,'1000009':21,'1000010':18,'1000011':17,'1000012':17,'1000013':17,'1000014':13,'1000019':15,'1000020':8,'1000021':12,'1000027':10,'1000028':7,'1000031':7,'1000032':12,'1000059':9,'1000067':6,'1000068':10,'1000070':9,'1000071':11,'1000072':3,'1000077':4,'1000093':2};
+return caps[id]||0}
+function nameOf(id){return maps[id]||('Item '+id)}
+function addItems(arr,group,kind){if(!Array.isArray(arr))return;arr.forEach(o=>{const id=String(o.data??o.id??'unknown'),count=Math.max(1,Number(o.cnt)||1),level=Number(o.lvl)||1;for(let n=1;n<=count;n++){db.items.push({key:group+'-'+id+'-'+(db.items.length+1),group,kind,id,name:nameOf(id),copy:n,level,max:maxFor(group,id,level),status:'idle'})}})}
+function importJSON(){try{const d=JSON.parse(document.getElementById('jsonInput').value);db={tag:d.tag||'',items:[],sceneries:d.sceneries||[],decos:[...(d.decos||[]),...(d.decos2||[])],history:[]};
+addItems(d.buildings,'village','Building');addItems(d.traps,'village','Trap');addItems(d.buildings2,'builder','Builder building');addItems(d.traps2,'builder','Builder trap');addItems(d.units,'lab','Troop');addItems(d.spells,'lab','Spell');addItems(d.siege_machines,'lab','Siege machine');addItems(d.heroes,'heroes','Hero');addItems(d.pets,'heroes','Pet');addItems(d.equipment,'heroes','Equipment');addItems(d.units2,'builder','Builder troop');addItems(d.heroes2,'builder','Builder hero');
+save();document.getElementById('importMsg').textContent='Imported '+db.items.length+' individual entries successfully. Sceneries and decorations counted separately.';refresh()}catch(e){document.getElementById('importMsg').textContent='Could not read JSON. Check that you pasted the complete export. '+e.message}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+function load(){try{const s=localStorage.getItem(KEY);if(s)db=JSON.parse(s)}catch(e){}refresh()}
+function updateLevel(key,val){const it=db.items.find(x=>x.key===key);if(!it)return;const old=it.level;it.level=Math.max(1,Math.min(it.max||999,Number(val)||1));if(old!==it.level){db.history.unshift({date:new Date().toLocaleString(),name:it.name+' #'+it.copy,from:old,to:it.level,group:it.group});save();refresh()}}
+function updateMax(key,val){const it=db.items.find(x=>x.key===key);if(!it)return;it.max=val===''?0:Math.max(it.level,Number(val)||it.level);save();refresh()}
+function setStatus(key,val){const it=db.items.find(x=>x.key===key);if(it){it.status=val;save();refresh()}}
+function itemHTML(it){const pct=it.max?Math.min(100,Math.round(it.level/it.max*100)):0;return `<div class="item"><div class="row"><div><div class="name">${esc(it.name)} <span class="pill">#${it.copy}</span></div><small>${esc(it.kind)} • ID ${it.id}</small></div><b style="color:var(--gold)">${it.level}/${it.max||'?'} </b></div><div class="bar"><i style="width:${pct}%;background:${pct===100?'var(--green)':'var(--gold)'}"></i></div><div class="itemControls"><label><small>Current level</small><input type="number" min="1" value="${it.level}" onchange="updateLevel('${it.key}',this.value)"></label><label><small>Max level (set if ?)</small><input type="number" min="${it.level}" value="${it.max||''}" placeholder="Set max" onchange="updateMax('${it.key}',this.value)"></label></div><div class="row" style="margin-top:8px"><small>${it.status==='upgrading'?'🔨 Upgrading':it.max&&it.level>=it.max?'✅ Maxed':it.max?'⏳ Not maxed':'⚙️ Set max level'}</small><select style="width:auto;padding:6px" onchange="setStatus('${it.key}',this.value)"><option value="idle" ${it.status==='idle'?'selected':''}>Not started</option><option value="upgrading" ${it.status==='upgrading'?'selected':''}>Upgrading</option><option value="done" ${it.status==='done'?'selected':''}>Completed</option></select></div></div>`}
+function renderItems(group,filter=''){const el=document.getElementById(group+'List');const arr=db.items.filter(x=>x.group===group&&(`${x.name} ${x.id} ${x.kind} ${x.copy}`).toLowerCase().includes(filter.toLowerCase()));el.innerHTML=arr.length?arr.map(itemHTML).join(''):'<div class="empty">No items here yet. Import your village JSON first.</div>'}
+function refresh(){const n=db.items.length,known=db.items.filter(x=>x.max>0),done=known.filter(x=>x.level>=x.max).length,remaining=n-done,p=known.length?Math.round(done/known.length*100):0;document.getElementById('pct').textContent=p+'%';document.getElementById('bar').style.width=p+'%';document.getElementById('doneCount').textContent=done;document.getElementById('remaining').textContent=remaining;document.getElementById('total').textContent=n;
+const today=new Date().toLocaleDateString();document.getElementById('todayDone').textContent=db.history.filter(x=>new Date(x.date).toLocaleDateString()===today&&x.to>x.from).length;document.getElementById('lastUpdate').textContent=db.history[0]?.date||'Not updated yet';
+document.getElementById('sceneryCount').textContent=db.sceneries.length;document.getElementById('decoCount').textContent=db.decos.reduce((s,x)=>s+(Number(x.cnt)||1),0);
+document.getElementById('collectionDetails').innerHTML=`<b>${db.sceneries.length}</b> scenery IDs owned<br><b>${db.decos.reduce((s,x)=>s+(Number(x.cnt)||1),0)}</b> decorations total (including duplicate quantities)<br><span class="muted">Decoration types: ${db.decos.length}</span>`;
+const groups=['village','lab','heroes','builder'];document.getElementById('categorySummary').innerHTML=groups.map(g=>{const a=db.items.filter(x=>x.group===g),d=a.filter(x=>x.max>0&&x.level>=x.max).length,k=a.filter(x=>x.max>0).length;return `<div class="row" style="margin:8px 0"><span>${g==='village'?'Home Village':g==='lab'?'Laboratory':g==='heroes'?'Heroes & Pets':'Builder Base'}</span><b>${d}/${k} maxed <small>(${a.length-k} max levels to set)</small></b></div>`}).join('');
+renderItems('village',document.querySelector('#village .search')?.value||'');renderItems('lab',document.querySelector('#lab .search')?.value||'');renderItems('heroes',document.querySelector('#heroes .search')?.value||'');renderItems('builder',document.querySelector('#builder .search')?.value||'');
+document.getElementById('historyList').innerHTML=db.history.length?db.history.slice(0,100).map(x=>`<div style="padding:9px 0;border-bottom:1px solid var(--line)"><b>${esc(x.name)}</b><br><span class="muted">${esc(x.date)} • Level ${x.from} → ${x.to}</span></div>`).join(''):'No changes recorded yet.'}
+function showTab(tab){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));document.getElementById(tab).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab))}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function exportBackup(){const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='TH17-progress-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function restoreBackup(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{db=JSON.parse(r.result);save();refresh();alert('Backup restored!')}catch(x){alert('Invalid backup file')}};r.readAsText(f)}
+function clearData(){if(confirm('Clear all saved tracker data from this browser? Export a backup first if needed.')){localStorage.removeItem(KEY);db={tag:'',items:[],sceneries:[],decos:[],history:[]};refresh()}}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+load();
+</script>
+
+<script>
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(err => console.log("Offline setup unavailable", err));
+  });
+}
+</script>
+</body></html>
